@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ziyaret Başvurusu — ENDERUS</title>
+  <meta name="description" content="Okullararası ziyaret talebinizi gönderin. Bilgilerinizi doldurun, tarih seçin, gerisini biz halledelim." />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <nav class="navbar-enderus" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-brand" aria-label="ENDERUS Home">
+      <div class="brand-logo" aria-hidden="true"><i class="bi bi-globe-europe-africa"></i></div>
+      ENDERUS<span style="color:var(--primary);">+</span>
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li><a href="institutions.html">Kurumlar</a></li>
+      <li><a href="form.html" class="active" aria-current="page">Başvuru</a></li>
+      <li><a href="about.html">Hakkında</a></li>
+      <li><a href="admin.html">Yönetim Paneli</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Karanlık mod" title="Karanlık mod">
+        <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+      </button>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Menüyü aç" aria-expanded="false">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+    <a href="index.html"><i class="bi bi-house me-2" aria-hidden="true"></i>Ana Sayfa</a>
+    <a href="institutions.html"><i class="bi bi-building me-2" aria-hidden="true"></i>Kurumlar</a>
+    <a href="form.html"><i class="bi bi-send me-2" aria-hidden="true"></i>Başvuru</a>
+    <a href="admin.html"><i class="bi bi-shield-check me-2" aria-hidden="true"></i>Yönetim Paneli</a>
+  </div>
+
+  <!-- ============================================================
+       MAIN FORM PAGE
+       ============================================================ -->
+  <main class="form-page-wrapper" aria-label="Application form">
+    <div class="container form-container">
+
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" style="margin-bottom:var(--space-lg);">
+        <ol class="d-flex align-items-center gap-2 list-unstyled" style="font-size:0.82rem;color:var(--text-muted);">
+          <li><a href="index.html" style="color:var(--text-muted);transition:color 0.15s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">Ana Sayfa</a></li>
+          <li><i class="bi bi-chevron-right" style="font-size:0.65rem;" aria-hidden="true"></i></li>
+          <li><a href="institutions.html" style="color:var(--text-muted);transition:color 0.15s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">Kurumlar</a></li>
+          <li><i class="bi bi-chevron-right" style="font-size:0.65rem;" aria-hidden="true"></i></li>
+          <li style="color:var(--text-primary);font-weight:600;">Ziyaret Başvurusu</li>
+        </ol>
+      </nav>
+
+      <!-- Page heading -->
+      <div class="mb-4">
+        <div class="section-tag" style="display:inline-flex;margin-bottom:var(--space-sm);">
+          <i class="bi bi-file-earmark-text" aria-hidden="true"></i> Başvuru Formu
+        </div>
+        <h1 style="font-family:var(--font-display);font-size:1.9rem;font-weight:800;color:var(--text-primary);margin-bottom:var(--space-xs);">
+          Okul Ziyareti Talep Et
+        </h1>
+        <p style="color:var(--text-secondary);font-size:0.95rem;">
+          Ziyaret talebinizi göndermek için tüm bölümleri doldurun. İlerlemeniz otomatik olarak kaydedilir.
+        </p>
+      </div>
+
+      <!-- No institution warning (shown when arriving directly) -->
+      <div id="noInstitutionWarning" class="d-none" role="alert">
+        <div style="background:rgba(245,158,11,0.1);border:1.5px solid rgba(245,158,11,0.3);border-radius:var(--radius-xl);padding:var(--space-lg);margin-bottom:var(--space-xl);display:flex;align-items:center;gap:var(--space-md);">
+          <i class="bi bi-exclamation-triangle" style="color:var(--warning);font-size:1.3rem;flex-shrink:0;" aria-hidden="true"></i>
+          <div>
+            <div style="font-weight:700;color:var(--text-primary);margin-bottom:2px;">Kurum seçilmedi</div>
+            <div style="font-size:0.875rem;color:var(--text-secondary);">
+              Please <a href="institutions.html" style="color:var(--primary);font-weight:600;">browse institutions</a> and click "Request Visit" to pre-fill this field, or continue manually.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selected Institution Banner -->
+      <div id="selectedInstitutionBanner" class="selected-institution-banner d-none" role="region" aria-label="Selected institution">
+        <div class="selected-institution-icon" id="selectedInstIcon" aria-hidden="true"></div>
+        <div class="selected-institution-info">
+          <div class="label">Ziyaret Edilecek Kurum</div>
+          <div class="name" id="selectedInstName">—</div>
+          <div class="city" id="selectedInstCity">—</div>
+        </div>
+        <a href="institutions.html" class="btn-enderus btn-ghost-enderus ms-auto" style="font-size:0.8rem;padding:0.4rem 0.9rem;" aria-label="Kurumu değiştir">
+          <i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Değiştir
+        </a>
+      </div>
+
+      <!-- Progress steps -->
+      <div class="progress-bar-wrapper" role="navigation" aria-label="Form progress">
+        <div class="progress-steps" id="progressSteps">
+          <div class="progress-step active" data-step="1" aria-label="Adım 1: Kişisel Bilgiler">
+            <div class="progress-step-circle">1</div>
+            <span class="progress-step-label">Kişisel</span>
+          </div>
+          <div class="progress-step" data-step="2" aria-label="Adım 2: Okul Bilgileri">
+            <div class="progress-step-circle">2</div>
+            <span class="progress-step-label">Okul</span>
+          </div>
+          <div class="progress-step" data-step="3" aria-label="Adım 3: Ziyaret Detayları">
+            <div class="progress-step-circle">3</div>
+            <span class="progress-step-label">Ziyaret</span>
+          </div>
+          <div class="progress-step" data-step="4" aria-label="Step 4: Review & Submit">
+            <div class="progress-step-circle">4</div>
+            <span class="progress-step-label">İnceleme</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           FORM
+           ================================================================ -->
+      <form id="visitForm" novalidate aria-label="Visit application form">
+
+        <!-- STEP 1: Kişisel Bilgiler -->
+        <div class="form-section active" id="step1" role="group" aria-labelledby="step1-title">
+          <div class="form-card">
+            <div class="form-card-header">
+              <div class="form-card-title" id="step1-title">
+                <div class="form-card-icon" aria-hidden="true"><i class="bi bi-person"></i></div>
+                Kişisel Bilgiler
+              </div>
+              <p class="form-card-desc">Kendinizi tanıtın — bu başvuruyu yapan koordinatör.</p>
+            </div>
+
+            <div class="row g-3">
+              <!-- Ad -->
+              <div class="col-md-6">
+                <div class="field-group">
+                  <label class="field-label" for="firstName">
+                    Ad <span class="field-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="field-input"
+                    id="firstName"
+                    name="firstName"
+                    placeholder="e.g. Ayşe"
+                    required
+                    autocomplete="given-name"
+                    aria-required="true"
+                    aria-describedby="firstName-error"
+                  />
+                  <span class="field-error" id="firstName-error" role="alert">
+                    <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                    Ad zorunludur.
+                  </span>
+                </div>
+              </div>
+
+              <!-- Soyad -->
+              <div class="col-md-6">
+                <div class="field-group">
+                  <label class="field-label" for="lastName">
+                    Soyad <span class="field-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="field-input"
+                    id="lastName"
+                    name="lastName"
+                    placeholder="e.g. Yılmaz"
+                    required
+                    autocomplete="family-name"
+                    aria-required="true"
+                    aria-describedby="lastName-error"
+                  />
+                  <span class="field-error" id="lastName-error" role="alert">
+                    <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                    Soyad zorunludur.
+                  </span>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="col-md-6">
+                <div class="field-group">
+                  <label class="field-label" for="email">
+                    Kurumsal E-posta <span class="field-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    class="field-input"
+                    id="email"
+                    name="email"
+                    placeholder="name@school.edu.tr"
+                    required
+                    autocomplete="email"
+                    aria-required="true"
+                    aria-describedby="email-error email-hint"
+                  />
+                  <span class="field-hint" id="email-hint">Resmi okul e-posta adresinizi kullanın.</span>
+                  <span class="field-error" id="email-error" role="alert">
+                    <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                    Geçerli bir e-posta adresi girin.
+                  </span>
+                </div>
+              </div>
+
+              <!-- Phone -->
+              <div class="col-md-6">
+                <div class="field-group">
+                  <label class="field-label" for="phone">
+                    Telefon Numarası <span class="field-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    class="field-input"
+                    id="phone"
+                    name="phone"
+                    placeholder="+90 5XX XXX XX XX"
+                    required
+                    autocomplete="tel"
+                    aria-required="true"
+                    aria-describedby="phone-error"
+                  />
+                  <span class="field-error" id="phone-error" role="alert">
+                    <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                    Geçerli bir telefon numarası girin.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-end">
+            <button type="button" class="btn-enderus btn-primary-enderus" id="next1" aria-label="Okul bilgilerine devam et">
+              Devam Et <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: School Information -->
+        <div class="form-section" id="step2" role="group" aria-labelledby="step2-title">
+          <div class="form-card">
+            <div class="form-card-header">
+              <div class="form-card-title" id="step2-title">
+                <div class="form-card-icon" aria-hidden="true"><i class="bi bi-building"></i></div>
+                Okul Bilgileriniz
+              </div>
+              <p class="form-card-desc">Temsil ettiğiniz okulun bilgileri.</p>
+            </div>
+
+            <div class="row g-3">
+              <!-- School Name -->
+              <div class="col-12">
+                <div class="field-group">
+                  <label class="field-label" for="schoolName">
+                    Okul / Kurum Adı <span class="field-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="field-input"
+                    id="schoolName"
+                    name="schoolName"
+                    placeholder="e.g. Atatürk Anadolu Lisesi"
+                    required
+                    aria-required="true"
+                    aria-describedby="schoolName-error"
+                  />
+                  <span class="field-error" id="schoolName-error" role="alert">
+                    <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                    Okul adı zorunludur.
+                  </span>
+                </div>
+              </div>
+
+              <!-- Grade Level -->
+              <div class="col-md-6">
+                <div class="field-group">
+                  <label class="field-label" for="grade">
+                    Sınıf Seviyesi <span class="field-required" aria-hidden="true">*</span>
+                  </label>
+                  <select
+                    class="field-input"
+                    id="grade"
+                    name="grade"
+                    required
+                    aria-required="true"
+                    aria-describedby="grade-error"
+                  >
+                    <option value="" disabled selected>Sınıf seviyesi seçin</option>
+                    <option value="9">Grade 9 (1st Year)</option>
+                    <option value="10">Grade 10 (2nd Year)</option>
+                    <option value="11">Grade 11 (3rd Year)</option>
+                    <option value="12">Grade 12 (4th Year)</option>
+                    <option value="mixed">Mixed Grades</option>
+                    <option value="university">University / Higher Ed</option>
+                  </select>
+                  <span class="field-error" id="grade-error" role="alert">
+                    <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                    Please select a grade level.
+                  </span>
+                </div>
+              </div>
+
+              <!-- Student Count -->
+              <div class="col-md-6">
+                <div class="field-group">
+                  <label class="field-label" for="studentCount">
+                    Öğrenci Sayısı <span class="field-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="number"
+                    class="field-input"
+                    id="studentCount"
+                    name="studentCount"
+                    placeholder="e.g. 25"
+                    min="1"
+                    max="500"
+                    required
+                    aria-required="true"
+                    aria-describedby="studentCount-error studentCount-hint"
+                  />
+                  <span class="field-hint" id="studentCount-hint">Include accompanying teachers in the count.</span>
+                  <span class="field-error" id="studentCount-error" role="alert">
+                    <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                    Please enter a valid number between 1 and 500.
+                  </span>
+                </div>
+              </div>
+
+              <!-- Okul Şehri -->
+              <div class="col-md-6">
+                <div class="field-group">
+                  <label class="field-label" for="schoolCity">
+                    Your City <span class="field-required" aria-hidden="true">*</span>
+                  </label>
+                  <select
+                    class="field-input"
+                    id="schoolCity"
+                    name="schoolCity"
+                    required
+                    aria-required="true"
+                    aria-describedby="schoolCity-error"
+                  >
+                    <option value="" disabled selected>Select city</option>
+                    <option>Adana</option><option>Ankara</option><option>Antalya</option>
+                    <option>Bursa</option><option>Denizli</option><option>Diyarbakır</option>
+                    <option>Eskişehir</option><option>Gaziantep</option><option>İstanbul</option>
+                    <option>İzmir</option><option>Kayseri</option><option>Kocaeli</option>
+                    <option>Konya</option><option>Malatya</option><option>Mersin</option>
+                    <option>Samsun</option><option>Trabzon</option>
+                  </select>
+                  <span class="field-error" id="schoolCity-error" role="alert">
+                    <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                    Please select your city.
+                  </span>
+                </div>
+              </div>
+
+              <!-- Okul Türü -->
+              <div class="col-md-6">
+                <div class="field-group">
+                  <label class="field-label" for="schoolType">Okul Türü</label>
+                  <select class="field-input" id="schoolType" name="schoolType" aria-label="School type">
+                    <option value="" disabled selected>Select type</option>
+                    <option value="public">Public School</option>
+                    <option value="private">Private School</option>
+                    <option value="vocational">Vocational High School</option>
+                    <option value="anatolian">Anatolian High School</option>
+                    <option value="science">Science High School</option>
+                    <option value="university">University</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <button type="button" class="btn-enderus btn-ghost-enderus" id="back2" aria-label="Go back to personal information">
+              <i class="bi bi-arrow-left" aria-hidden="true"></i> Geri
+            </button>
+            <button type="button" class="btn-enderus btn-primary-enderus" id="next2" aria-label="Ziyaret detaylarına devam et">
+              Devam Et <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Ziyaret Detayları -->
+        <div class="form-section" id="step3" role="group" aria-labelledby="step3-title">
+          <div class="form-card">
+            <div class="form-card-header">
+              <div class="form-card-title" id="step3-title">
+                <div class="form-card-icon" aria-hidden="true"><i class="bi bi-calendar-event"></i></div>
+                Ziyaret Detayları
+              </div>
+              <p class="form-card-desc">When would you like to visit? Add any specific notes for the host school.</p>
+            </div>
+
+            <div class="row g-3">
+              <!-- Visit Date -->
+              <div class="col-md-6">
+                <div class="field-group">
+                  <label class="field-label" for="visitDate">
+                    Tercih Edilen Ziyaret Tarihi <span class="field-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="date"
+                    class="field-input"
+                    id="visitDate"
+                    name="visitDate"
+                    required
+                    aria-required="true"
+                    aria-describedby="visitDate-error visitDate-hint"
+                  />
+                  <span class="field-hint" id="visitDate-hint">Past dates are not selectable. Choose at least 7 days in advance.</span>
+                  <span class="field-error" id="visitDate-error" role="alert">
+                    <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                    Please select a valid future date (at least 7 days ahead).
+                  </span>
+                </div>
+              </div>
+
+              <!-- Duration -->
+              <div class="col-md-6">
+                <div class="field-group">
+                  <label class="field-label" for="visitDuration">Ziyaret Süresi</label>
+                  <select class="field-input" id="visitDuration" name="visitDuration" aria-label="Visit duration">
+                    <option value="half-day">Half Day (4 hours)</option>
+                    <option value="full-day" selected>Full Day (8 hours)</option>
+                    <option value="2-days">2 Days</option>
+                    <option value="week">1 Week</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Purpose -->
+              <div class="col-12">
+                <div class="field-group">
+                  <label class="field-label" for="visitPurpose">
+                    Ziyaret Amacı <span class="field-required" aria-hidden="true">*</span>
+                  </label>
+                  <select
+                    class="field-input"
+                    id="visitPurpose"
+                    name="visitPurpose"
+                    required
+                    aria-required="true"
+                    aria-describedby="visitPurpose-error"
+                  >
+                    <option value="" disabled selected>Select primary purpose</option>
+                    <option value="academic">Academic Exchange</option>
+                    <option value="cultural">Cultural Experience</option>
+                    <option value="stem">STEM Workshop</option>
+                    <option value="arts">Arts & Creativity</option>
+                    <option value="sports">Sports & Athletics</option>
+                    <option value="career">Career Exploration</option>
+                    <option value="research">Research Collaboration</option>
+                    <option value="other">Other</option>
+                  </select>
+                  <span class="field-error" id="visitPurpose-error" role="alert">
+                    <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                    Please select the purpose of your visit.
+                  </span>
+                </div>
+              </div>
+
+              <!-- Notes -->
+              <div class="col-12">
+                <div class="field-group">
+                  <label class="field-label" for="notes">
+                    Ek Notlar
+                    <span style="font-size:0.72rem;font-weight:400;color:var(--text-muted);">(Optional)</span>
+                  </label>
+                  <textarea
+                    class="field-input"
+                    id="notes"
+                    name="notes"
+                    rows="4"
+                    placeholder="Share any special requirements, accessibility needs, topics of interest, or questions for the host school…"
+                    aria-describedby="notes-counter"
+                    style="resize:vertical;min-height:100px;"
+                  ></textarea>
+                  <div style="display:flex;justify-content:flex-end;margin-top:4px;">
+                    <span id="notes-counter" style="font-size:0.75rem;color:var(--text-muted);" aria-live="polite">0 / 500</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <button type="button" class="btn-enderus btn-ghost-enderus" id="back3" aria-label="Go back to school information">
+              <i class="bi bi-arrow-left" aria-hidden="true"></i> Geri
+            </button>
+            <button type="button" class="btn-enderus btn-primary-enderus" id="next3" aria-label="İncelemeye devam et">
+              Review Application <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 4: Review & Submit -->
+        <div class="form-section" id="step4" role="group" aria-labelledby="step4-title">
+          <div class="form-card">
+            <div class="form-card-header">
+              <div class="form-card-title" id="step4-title">
+                <div class="form-card-icon" aria-hidden="true"><i class="bi bi-check2-circle"></i></div>
+                Başvurunuzu İnceleyin
+              </div>
+              <p class="form-card-desc">Please review all information before submitting. Click any section to edit.</p>
+            </div>
+
+            <!-- Review Summary (populated by JS) -->
+            <div id="reviewSummary" aria-label="Application summary">
+              <!-- JS renders this -->
+            </div>
+
+            <!-- Terms -->
+            <div style="background:var(--bg-body);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:var(--space-md);margin-top:var(--space-lg);">
+              <label style="display:flex;align-items:flex-start;gap:var(--space-md);cursor:pointer;" for="agreeTerms">
+                <input
+                  type="checkbox"
+                  id="agreeTerms"
+                  name="agreeTerms"
+                  style="margin-top:3px;accent-color:var(--primary);width:17px;height:17px;flex-shrink:0;"
+                  aria-required="true"
+                  aria-describedby="agreeTerms-error"
+                />
+                <span style="font-size:0.875rem;color:var(--text-secondary);line-height:1.6;">
+                  I confirm that all information provided is accurate and I have the authority to submit this visit request on behalf of my school. I agree to ENDERUS's <a href="#" style="color:var(--primary);">terms of use</a> and <a href="#" style="color:var(--primary);">privacy policy</a>.
+                </span>
+              </label>
+              <span class="field-error" id="agreeTerms-error" role="alert" style="margin-top:var(--space-xs);">
+                <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                You must agree to the terms before submitting.
+              </span>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between flex-wrap gap-3">
+            <button type="button" class="btn-enderus btn-ghost-enderus" id="back4" aria-label="Go back to visit details">
+              <i class="bi bi-arrow-left" aria-hidden="true"></i> Geri
+            </button>
+            <div class="d-flex gap-2 flex-wrap">
+              <button type="button" class="btn-enderus btn-ghost-enderus" id="saveDraftBtn" aria-label="Save as draft">
+                <i class="bi bi-cloud" aria-hidden="true"></i> Save Draft
+              </button>
+              <button type="submit" class="btn-enderus btn-primary-enderus" id="submitBtn" aria-label="Submit application">
+                <i class="bi bi-send" aria-hidden="true"></i> Başvuruyu Gönder
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </form>
+
+    </div>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer-enderus" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2025 ENDERUS. Eğitimde Öncü Ağ.</span>
+        <span style="color:rgba(255,255,255,0.3);">Your data is saved locally and never shared without consent.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay" role="status" aria-label="Sending application">
+    <div class="loading-spinner" aria-hidden="true"></div>
+    <div class="loading-text" id="loadingText">Sending your application…</div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <!-- App JS -->
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      initFormPage();
+    });
+  </script>
+</body>
+</html>

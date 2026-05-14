@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENDERUS — Okullararası Ziyaret Platformu</title>
+  <meta name="description" content="Okulları birbirine bağlayın. Eğitim ziyareti talepleri oluşturun ve öğrencilerinizin öğrenme deneyimini zenginleştirin." />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <nav class="navbar-enderus" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-brand" aria-label="ENDERUS Home">
+      <div class="brand-logo" aria-hidden="true"><i class="bi bi-globe-europe-africa"></i></div>
+      ENDERUS<span style="color:var(--primary);">+</span>
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="index.html" class="active" aria-current="page">Ana Sayfa</a></li>
+      <li><a href="institutions.html">Kurumlar</a></li>
+      <li><a href="lottery.html">Çekiliş</a></li>
+      <li><a href="results.html">Sonuçlar</a></li>
+      <li><a href="about.html">Hakkında</a></li>
+      <li><a href="admin.html">Yönetim Paneli</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Karanlık mod" title="Karanlık mod">
+        <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+      </button>
+      <a href="institutions.html" class="btn-enderus btn-primary-enderus d-none d-md-inline-flex" aria-label="Kurumları keşfet">
+        <i class="bi bi-search" aria-hidden="true"></i> Keşfet
+      </a>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobileMenu">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+    <a href="index.html"><i class="bi bi-house me-2" aria-hidden="true"></i>Ana Sayfa</a>
+    <a href="institutions.html"><i class="bi bi-building me-2" aria-hidden="true"></i>Kurumlar</a>
+    <a href="lottery.html"><i class="bi bi-dice-6 me-2" aria-hidden="true"></i>Çekiliş</a>
+    <a href="results.html"><i class="bi bi-trophy me-2" aria-hidden="true"></i>Sonuçlar</a>
+    <a href="admin.html"><i class="bi bi-shield-check me-2" aria-hidden="true"></i>Yönetim Paneli</a>
+  </div>
+
+  <!-- ============================================================
+       HERO SECTION
+       ============================================================ -->
+  <section class="hero-section" aria-label="Hero">
+    <!-- Background orbs -->
+    <div class="hero-bg-orbs" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <div class="container hero-content">
+      <div class="row align-items-center g-5">
+
+        <!-- Left: Text -->
+        <div class="col-lg-6">
+          <div class="hero-badge" aria-label="Platform status">
+            <span class="badge-dot" aria-hidden="true"></span>
+            Eğitim Değişim Platformu
+          </div>
+          <h1 class="hero-title">
+            Okulları Bağla,<br />
+            <span class="gradient-text">Geleceği Zenginleştir</span>
+          </h1>
+          <p class="hero-subtitle">
+            ENDERUS, okullararası ziyaretleri kolaylaştırır. Kurumları inceleyin, ziyaret talepleri gönderin ve anlamlı eğitim iş birlikleri kurun — hepsi tek bir yerde.
+          </p>
+          <div class="hero-cta-group">
+            <a href="institutions.html" class="btn-enderus btn-primary-enderus btn-lg-enderus" aria-label="Tüm kurumları incele">
+              <i class="bi bi-building" aria-hidden="true"></i>
+              Kurumları İncele
+            </a>
+            <a href="#how-it-works" class="btn-enderus btn-ghost-enderus" aria-label="Nasıl çalışır">
+              <i class="bi bi-play-circle" aria-hidden="true"></i>
+              Nasıl Çalışır
+            </a>
+          </div>
+
+          <!-- Stats -->
+          <div class="hero-stats" aria-label="Platform statistics">
+            <div class="hero-stat">
+              <div class="stat-number" id="statSchools">48</div>
+              <div class="stat-label">Kurum</div>
+            </div>
+            <div class="hero-stat">
+              <div class="stat-number" id="statVisits">320+</div>
+              <div class="stat-label">Gerçekleşen Ziyaret</div>
+            </div>
+            <div class="hero-stat">
+              <div class="stat-number" id="statŞehir">24</div>
+              <div class="stat-label">Şehir</div>
+            </div>
+            <div class="hero-stat">
+              <div class="stat-number" id="statÖğrenci">8K+</div>
+              <div class="stat-label">Öğrenci</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Mockup -->
+        <div class="col-lg-6 d-none d-lg-block">
+          <div class="hero-visual">
+            <div class="hero-mockup" role="img" aria-label="Platform preview">
+              <div class="mockup-header">
+                <div class="mockup-dots" aria-hidden="true">
+                  <div class="mockup-dot"></div>
+                  <div class="mockup-dot"></div>
+                  <div class="mockup-dot"></div>
+                </div>
+                <span class="mockup-title">Son Ziyaret Talepleri</span>
+              </div>
+
+              <div class="mockup-card">
+                <div class="mockup-avatar" style="background:rgba(67,97,238,0.15);" aria-hidden="true">🏫</div>
+                <div class="mockup-info">
+                  <div class="mockup-name">Ferhatlar Enderun Bilişim</div>
+                  <div class="mockup-meta">İstanbul · 25 öğrenci · Apr 18</div>
+                </div>
+                <span class="mockup-badge badge-approved">Onaylandı</span>
+              </div>
+
+              <div class="mockup-card">
+                <div class="mockup-avatar" style="background:rgba(114,9,183,0.15);" aria-hidden="true">🎓</div>
+                <div class="mockup-info">
+                  <div class="mockup-name">Yamanevler Enderun Bilişim</div>
+                  <div class="mockup-meta">İstanbul · 18 öğrenci · May 3</div>
+                </div>
+                <span class="mockup-badge badge-pending">Beklemede</span>
+              </div>
+
+              <div class="mockup-card">
+                <div class="mockup-avatar" style="background:rgba(6,214,160,0.15);" aria-hidden="true">🔬</div>
+                <div class="mockup-info">
+                  <div class="mockup-name">Kartal Enderun Bilişim</div>
+                  <div class="mockup-meta">İstanbul · 32 öğrenci · May 10</div>
+                </div>
+                <span class="mockup-badge badge-scheduled">Planlandı</span>
+              </div>
+
+              <div class="mockup-card">
+                <div class="mockup-avatar" style="background:rgba(247,37,133,0.15);" aria-hidden="true">🎨</div>
+                <div class="mockup-info">
+                  <div class="mockup-name">Osmangazi Enderun</div>
+                  <div class="mockup-meta">İstanbul · 15 öğrenci · May 22</div>
+                </div>
+                <span class="mockup-badge badge-review">İncelemede</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HOW IT WORKS
+       ============================================================ -->
+  <section id="how-it-works" class="how-it-works section-padding" aria-labelledby="how-title">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <div class="section-tag"><i class="bi bi-diagram-3" aria-hidden="true"></i> Süreç</div>
+        <h2 class="section-title" id="how-title">ENDERUS Nasıl Çalışır?</h2>
+        <p class="section-subtitle mx-auto">
+          Keşiften onaya kadar — sürecimiz eğitim iş birliğini kolaylaştırır.
+        </p>
+      </div>
+
+      <div class="row g-4 align-items-center">
+        <!-- Step 1 -->
+        <div class="col-md-3 reveal reveal-delay-1">
+          <div class="step-card" aria-label="Step 1: Kurumları İncele">
+            <div class="step-number" aria-hidden="true">01</div>
+            <div class="step-icon icon-blue">
+              <i class="bi bi-search" aria-hidden="true"></i>
+            </div>
+            <h3 class="step-title">Kurumları İncele</h3>
+            <p class="step-desc">Türkiye genelindeki okul ve akademileri inceleyin. Şehir, tür veya odak alanına göre filtreleyin.</p>
+          </div>
+        </div>
+
+        <!-- Connector -->
+        <div class="col-md-1 d-none d-md-flex step-connector reveal reveal-delay-1" aria-hidden="true">
+          <i class="bi bi-arrow-right"></i>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="col-md-3 reveal reveal-delay-2">
+          <div class="step-card" aria-label="Step 2: Çekilişe Katıl">
+            <div class="step-number" aria-hidden="true">02</div>
+            <div class="step-icon icon-purple">
+              <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+            </div>
+            <h3 class="step-title">Çekilişe Katıl</h3>
+            <p class="step-desc">Çark sistemi ile kurumlar ve talebelerin atamaları rastgele ve adaletli şekilde belirlenir.</p>
+          </div>
+        </div>
+
+        <!-- Connector -->
+        <div class="col-md-1 d-none d-md-flex step-connector reveal reveal-delay-2" aria-hidden="true">
+          <i class="bi bi-arrow-right"></i>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="col-md-3 reveal reveal-delay-3">
+          <div class="step-card" aria-label="Step 3: Onay Al">
+            <div class="step-number" aria-hidden="true">03</div>
+            <div class="step-icon icon-teal">
+              <i class="bi bi-patch-check" aria-hidden="true"></i>
+            </div>
+            <h3 class="step-title">Onay Al</h3>
+            <p class="step-desc">Ev sahibi okul başvurunuzu inceler ve yanıt verir. Karar verildiğinde anında bildirim alırsınız.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FEATURED INSTITUTIONS
+       ============================================================ -->
+  <section id="featured" class="section-padding" style="background: var(--bg-body);" aria-labelledby="featured-title">
+    <div class="container">
+      <div class="row align-items-center mb-5">
+        <div class="col-md-8 reveal">
+          <div class="section-tag"><i class="bi bi-stars" aria-hidden="true"></i> Öne Çıkanlar</div>
+          <h2 class="section-title" id="featured-title">Top Kurum</h2>
+          <p class="section-subtitle">Bu yıl eğitim değişim programlarına öncülük eden okulları keşfedin.</p>
+        </div>
+        <div class="col-md-4 text-md-end reveal">
+          <a href="institutions.html" class="btn-enderus btn-outline-enderus" aria-label="Tüm kurumları gör">
+            Tümünü Gör <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="row g-4" id="featuredGrid" aria-label="Featured institutions">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FEATURES / WHY ENDERUS
+       ============================================================ -->
+  <section class="section-padding" style="background: var(--bg-surface);" aria-labelledby="features-title">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <div class="section-tag"><i class="bi bi-lightning-charge" aria-hidden="true"></i> Özellikler</div>
+        <h2 class="section-title" id="features-title">Neden ENDERUS?</h2>
+        <p class="section-subtitle mx-auto">Eğitimciler için tasarlandı, etki için geliştirildi.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4 reveal reveal-delay-1">
+          <div class="glass-card p-4 h-100">
+            <div class="feature-icon mb-3" style="font-size:2rem;" aria-hidden="true">⚡</div>
+            <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.1rem;margin-bottom:0.5rem;color:var(--text-primary);">Anlık Bildirimler</h3>
+            <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.65;">Ziyaret talebiniz onaylandığında, reddedildiğinde veya beklemedeyken e-posta ile anlık güncelleme alın.</p>
+          </div>
+        </div>
+        <div class="col-md-4 reveal reveal-delay-2">
+          <div class="glass-card p-4 h-100">
+            <div class="feature-icon mb-3" style="font-size:2rem;" aria-hidden="true">📋</div>
+            <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.1rem;margin-bottom:0.5rem;color:var(--text-primary);">Otomatik Taslak Kaydetme</h3>
+            <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.65;">Form verileriniz siz yazarken otomatik olarak kaydedilir. Başvurunuzu istediğiniz zaman kaldığınız yerden sürdürün.</p>
+          </div>
+        </div>
+        <div class="col-md-4 reveal reveal-delay-3">
+          <div class="glass-card p-4 h-100">
+            <div class="feature-icon mb-3" style="font-size:2rem;" aria-hidden="true">🔒</div>
+            <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.1rem;margin-bottom:0.5rem;color:var(--text-primary);">Güvenli ve Özel</h3>
+            <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.65;">Okul verileriniz güvende kalır. Tüm iletişimlerde şifreleme ve katı gizlilik politikaları uyguluyoruz.</p>
+          </div>
+        </div>
+        <div class="col-md-4 reveal reveal-delay-1">
+          <div class="glass-card p-4 h-100">
+            <div class="feature-icon mb-3" style="font-size:2rem;" aria-hidden="true">🗓️</div>
+            <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.1rem;margin-bottom:0.5rem;color:var(--text-primary);">Akıllı Zamanlama</h3>
+            <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.65;">Tarih seçicimiz geçmiş tarihlerin seçilmesini önler ve uygun zaman dilimlerini otomatik olarak vurgular.</p>
+          </div>
+        </div>
+        <div class="col-md-4 reveal reveal-delay-2">
+          <div class="glass-card p-4 h-100">
+            <div class="feature-icon mb-3" style="font-size:2rem;" aria-hidden="true">🌐</div>
+            <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.1rem;margin-bottom:0.5rem;color:var(--text-primary);">Çok Şehirli Ağ</h3>
+            <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.65;">24 şehirdeki okullarla bağlantı kurun. Konuma, türe veya uzmanlık alanına göre kurumları filtreleyin.</p>
+          </div>
+        </div>
+        <div class="col-md-4 reveal reveal-delay-3">
+          <div class="glass-card p-4 h-100">
+            <div class="feature-icon mb-3" style="font-size:2rem;" aria-hidden="true">📊</div>
+            <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.1rem;margin-bottom:0.5rem;color:var(--text-primary);">Yönetim Paneli</h3>
+            <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.65;">Ev sahibi okullar, gelen ziyaret taleplerini tek tıkla inceleyip onaylayabileceği veya reddedebileceği temiz bir yönetim paneline sahiptir.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA BANNER
+       ============================================================ -->
+  <section class="cta-banner section-padding" aria-label="Call to action">
+    <div class="container text-center" style="position:relative;z-index:1;">
+      <div class="reveal">
+        <div class="section-tag mx-auto mb-4" style="display:inline-flex;background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.8);">
+          <i class="bi bi-rocket-takeoff" aria-hidden="true"></i> Hemen Başlayın
+        </div>
+        <h2 class="cta-title">İlk Okul Ziyaretinizi<br /><span class="gradient-text-accent">Planlamaya Hazır mısınız?</span></h2>
+        <p class="cta-subtitle mx-auto">
+          ENDERUS'u kullanarak öğrencileri için anlamlı okullararası deneyimler yaratan yüzlerce eğitimciye katılın.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <a href="institutions.html" class="btn-enderus btn-accent-enderus" aria-label="Kurumları incele">
+            <i class="bi bi-building" aria-hidden="true"></i> Kurumları İncele
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer-enderus" role="contentinfo">
+    <div class="container">
+      <div class="row g-4 mb-4">
+        <div class="col-md-4">
+          <div class="footer-brand">
+            <i class="bi bi-globe-europe-africa me-2" aria-hidden="true"></i>ENDERUS
+          </div>
+          <p class="footer-tagline">
+            İstanbul'daki Enderun okullarını birbirine bağlayan eğitim değişim platformu.
+          </p>
+        </div>
+        <div class="col-md-2 offset-md-2">
+          <div class="footer-heading">Platform</div>
+          <ul class="footer-links" role="list">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="institutions.html">Kurumlar</a></li>
+            <li><a href="lottery.html">Çekiliş</a></li>
+            <li><a href="about.html">Hakkında</a></li>
+      <li><a href="admin.html">Yönetim Paneli</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2">
+          <div class="footer-heading">Kaynaklar</div>
+          <ul class="footer-links" role="list">
+            <li><a href="#how-it-works">Nasıl Çalışır</a></li>
+            <li><a href="#featured">Kurumlar</a></li>
+            <li><a href="#features">Özellikler</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2">
+          <div class="footer-heading">İletişim</div>
+          <ul class="footer-links" role="list">
+            <li><a href="mailto:info@enderus.edu.tr">info@enderus.edu.tr</a></li>
+            <li><a href="tel:+902121234567">+90 212 123 45 67</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2025 ENDERUS. Eğitimde Öncü Ağ.</span>
+        <span style="color:rgba(255,255,255,0.3);">Eğitimciler için <i class="bi bi-heart-fill" style="color:#f72585;" aria-hidden="true"></i> sevgiyle yapıldı</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay" role="status" aria-label="Loading">
+    <div class="loading-spinner" aria-hidden="true"></div>
+    <div class="loading-text">Yükleniyor...</div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- App JS -->
+  <script src="js/app.js"></script>
+  <script>
+    // Render featured institutions on homepage
+    document.addEventListener('DOMContentLoaded', function () {
+      const featured = INSTITUTIONS.slice(0, 3);
+      const grid = document.getElementById('featuredGrid');
+      if (grid) {
+        grid.innerHTML = featured.map(inst => renderInstitutionCard(inst, true)).join('');
+        // Add reveal classes
+        grid.querySelectorAll('.institution-card').forEach((el, i) => {
+          el.closest('.col-md-4').classList.add('reveal', `reveal-delay-${i + 1}`);
+        });
+        initReveal();
+      }
+    });
+  </script>
+</body>
+</html>

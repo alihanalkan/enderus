@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yönetim Paneli — ENDERUS+</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    .admin-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-xl);
+    }
+    .admin-tabs {
+      display: flex;
+      gap: var(--space-xs);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      padding: 4px;
+    }
+    .admin-tab {
+      padding: 0.45rem 1.2rem;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .admin-tab.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(67,97,238,0.35);
+    }
+    .admin-tab:not(.active):hover {
+      background: rgba(67,97,238,0.08);
+      color: var(--primary);
+    }
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      border-radius: var(--radius-full);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0 5px;
+    }
+    .confirm-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      z-index: 9990;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .confirm-modal-backdrop.open { display: flex; }
+    .confirm-modal {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-2xl);
+      padding: var(--space-2xl);
+      max-width: 440px;
+      width: 90%;
+      box-shadow: var(--shadow-xl);
+      animation: fadeSlideIn 0.25s ease;
+      text-align: center;
+    }
+    .confirm-modal-icon { font-size: 3rem; margin-bottom: var(--space-md); }
+    .confirm-modal-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: var(--space-sm);
+    }
+    .confirm-modal-msg {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: var(--space-xl);
+    }
+    /* Photo upload */
+    .photo-upload-area {
+      border: 2px dashed var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      background: var(--bg-body);
+    }
+    .photo-upload-area:hover { border-color: var(--primary); }
+    #instModalPhotoPreview {
+      width: 100%;
+      max-height: 160px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      display: none;
+      margin-top: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar-enderus" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-brand" aria-label="ENDERUS Ana Sayfa">
+      <div class="brand-logo" aria-hidden="true"><i class="bi bi-globe-europe-africa"></i></div>
+      ENDERUS<span style="color:var(--primary);">+</span>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li><a href="institutions.html">Kurumlar</a></li>
+      <li><a href="lottery.html">Çekiliş</a></li>
+      <li><a href="results.html">Sonuçlar</a></li>
+      <li><a href="about.html">Hakkında</a></li>
+      <li><a href="admin.html" class="active" aria-current="page">Yönetim Paneli</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Karanlık mod" title="Karanlık mod">
+        <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+      </button>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Menüyü aç" aria-expanded="false">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobil menü">
+    <a href="index.html"><i class="bi bi-house me-2"></i>Ana Sayfa</a>
+    <a href="institutions.html"><i class="bi bi-building me-2"></i>Kurumlar</a>
+    <a href="lottery.html"><i class="bi bi-dice-6 me-2"></i>Çekiliş</a>
+    <a href="results.html"><i class="bi bi-trophy me-2"></i>Sonuçlar</a>
+    <a href="about.html"><i class="bi bi-info-circle me-2"></i>Hakkında</a>
+    <a href="admin.html"><i class="bi bi-shield-check me-2"></i>Yönetim Paneli</a>
+  </div>
+
+  <!-- Main — İçerik JS tarafından doldurulur (giriş ekranı veya dashboard) -->
+  <main class="admin-page" role="main" aria-label="Admin panel">
+    <div class="container" style="padding-top:3rem;text-align:center;">
+      <div class="spinner-border text-primary" role="status"></div>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       KURUM EKLE / DÜZENLE MODAL
+       ============================================================ -->
+  <div class="confirm-modal-backdrop" id="instModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="instModalTitle">
+    <div class="confirm-modal" style="max-width:620px;text-align:left;max-height:90vh;overflow-y:auto;">
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <h3 class="confirm-modal-title" id="instModalTitle" style="margin:0;">Kurum Ekle</h3>
+        <button class="btn-enderus btn-ghost-enderus" id="instModalClose" style="padding:0.3rem 0.7rem;" aria-label="Kapat">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <div class="row g-3">
+        <input type="hidden" id="instModalId" value="" />
+
+        <!-- Fotoğraf Yükleme -->
+        <div class="col-12">
+          <label class="field-label">Kurum Fotoğrafı</label>
+          <div class="photo-upload-area" onclick="document.getElementById('instModalPhoto').click()">
+            <i class="bi bi-image" style="font-size:1.8rem;color:var(--text-muted);display:block;margin-bottom:0.5rem;"></i>
+            <div style="font-size:0.85rem;color:var(--text-muted);">Fotoğraf yüklemek için tıklayın</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.25rem;">JPG, PNG — max 2MB</div>
+            <img id="instModalPhotoPreview" alt="Önizleme" />
+          </div>
+          <input type="file" id="instModalPhoto" accept="image/*" style="display:none;" />
+        </div>
+
+        <div class="col-12">
+          <label class="field-label">Kurum Adı <span style="color:var(--accent-warm);">*</span></label>
+          <input type="text" class="field-input" id="instModalName" placeholder="ör. Kartal Enderun Bilişim" />
+        </div>
+
+        <div class="col-md-6">
+          <label class="field-label">Şehir <span style="color:var(--accent-warm);">*</span></label>
+          <input type="text" class="field-input" id="instModalCity" placeholder="ör. İstanbul" />
+        </div>
+
+        <div class="col-md-6">
+          <label class="field-label">Kategori <span style="color:var(--accent-warm);">*</span></label>
+          <select class="field-input" id="instModalType">
+            <option value="bilisim">Bilişim</option>
+            <option value="akademik">Akademik</option>
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="field-label">Öğrenci Sayısı</label>
+          <input type="number" class="field-input" id="instModalStudents" placeholder="ör. 480" min="0" />
+        </div>
+
+        <div class="col-md-6">
+          <label class="field-label">Kuruluş Yılı</label>
+          <input type="number" class="field-input" id="instModalFounded" placeholder="ör. 2015" min="1900" max="2030" />
+        </div>
+
+        <div class="col-md-6">
+          <label class="field-label">İletişim E-postası</label>
+          <input type="email" class="field-input" id="instModalEmail" placeholder="kurum@okul.edu.tr" />
+        </div>
+
+        <div class="col-md-6">
+          <label class="field-label">Puan (1–5)</label>
+          <input type="number" class="field-input" id="instModalRating" placeholder="ör. 4.8" min="1" max="5" step="0.1" />
+        </div>
+
+        <div class="col-12">
+          <label class="field-label">Etiketler <span style="font-weight:400;color:var(--text-muted);">(virgülle ayırın)</span></label>
+          <input type="text" class="field-input" id="instModalTags" placeholder="ör. Bilişim, Teknoloji, Yazılım" />
+        </div>
+
+        <div class="col-12">
+          <label class="field-label">Hakkında / Açıklama</label>
+          <textarea class="field-input" id="instModalDesc" rows="3" placeholder="Kurum hakkında kısa açıklama..."></textarea>
+        </div>
+
+        <div class="col-12">
+          <label class="field-label">Tarihçe</label>
+          <textarea class="field-input" id="instModalHistory" rows="3" placeholder="Kurumun tarihçesi ve önemli gelişmeler..."></textarea>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-end gap-3 mt-4">
+        <button class="btn-enderus btn-ghost-enderus" id="instModalCancel">İptal</button>
+        <button class="btn-enderus btn-primary-enderus" id="instModalSave">
+          <i class="bi bi-check-lg"></i> Kaydet
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="confirm-modal-backdrop" id="confirmModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="confirm-modal">
+      <div class="confirm-modal-icon" id="confirmModalIcon" aria-hidden="true">❓</div>
+      <div class="confirm-modal-title" id="confirmModalTitle">Onayla</div>
+      <p class="confirm-modal-msg" id="confirmModalMsg">Emin misiniz?</p>
+      <div class="d-flex justify-content-center gap-3">
+        <button class="btn-enderus btn-ghost-enderus" id="confirmModalCancel">İptal</button>
+        <button class="btn-enderus" id="confirmModalConfirm">Onayla</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="false"></div>
+
+  <footer class="footer-enderus" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2025 ENDERUS+. Eğitimde Öncü Ağ.</span>
+        <span style="color:rgba(255,255,255,0.3);">Yönetim Paneli</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      initAdminPage();
+
+      // Modal kapat/kaydet
+      document.getElementById('instModalClose')?.addEventListener('click', closeInstModal);
+      document.getElementById('instModalCancel')?.addEventListener('click', closeInstModal);
+      document.getElementById('instModalBackdrop')?.addEventListener('click', function(e) {
+        if (e.target === this) closeInstModal();
+      });
+      document.getElementById('instModalSave')?.addEventListener('click', saveInstModal);
+
+      // Fotoğraf yükleme
+      const photoInput = document.getElementById('instModalPhoto');
+      photoInput?.addEventListener('change', function() {
+        const file = this.files[0];
+        if (!file) return;
+        if (file.size > 2 * 1024 * 1024) {
+          showToast('error', 'Dosya Çok Büyük', 'Maksimum 2MB boyutunda fotoğraf yükleyebilirsiniz.');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          window._instModalPhotoBase64 = e.target.result;
+          const preview = document.getElementById('instModalPhotoPreview');
+          preview.src = e.target.result;
+          preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+  </script>
+</body>
+</html>
